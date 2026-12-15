@@ -7,7 +7,7 @@ Volhynia is a product ledger for financial institutions and fintechs: the system
 | | |
 |---|---|
 | **Status** | Draft specification, version 0.1 (December 2026) |
-| **Implementation** | Not started. Implementation in Rust will begin once Ferenczuk's U.S. practice is operating. |
+| **Implementation** | Skeleton. A placeholder state machine runs on czuk-log, the platform's replicated log, exercised by integration tests in CI. No ledger functionality yet; product implementation will begin once Ferenczuk's U.S. practice is operating. |
 | **Maintainer** | Ferenczuk LLC · [ferenczuk.com](https://ferenczuk.com/open-source/volhynia/) · contact@ferenczuk.com |
 | **Related** | [Galicia](https://github.com/ferenczukhq/galicia) (reconciliation) · [Dnipro](https://github.com/ferenczukhq/dnipro) (money movement) |
 
@@ -34,6 +34,18 @@ Volhynia is a **product ledger**: it records customer-facing balances and the mo
 
 - **Dnipro** runs the flows that move money and records every movement in Volhynia.
 - **Galicia** reads Volhynia balances on a schedule and checks them against each other and against cash held at banks.
+
+## Code
+
+The Rust crate in this repository is a skeleton with no ledger functionality. It holds [`Skeleton`](src/lib.rs), a placeholder state machine that counts the commands it receives, and [integration tests](tests/czuk_log.rs) that run it on the in-memory reference implementation of [czuk-log](https://github.com/ferenczukhq/platform/tree/main/crates/czuk-log), the replicated log of the [Ferenczuk platform](https://github.com/ferenczukhq/platform). The platform is pinned to a specific commit in [`Cargo.toml`](Cargo.toml), so each platform update reaches Volhynia as a deliberate change checked by CI.
+
+Requires Rust 1.88 or later.
+
+```sh
+cargo test
+```
+
+Continuous integration checks formatting, Clippy lints, tests, documentation, the minimum supported Rust version and, with [cargo-deny](https://github.com/EmbarkStudios/cargo-deny), dependency licenses, security advisories and sources.
 
 ## Contributing
 
