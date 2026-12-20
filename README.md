@@ -1,5 +1,7 @@
 # Volhynia
 
+[![CI](https://github.com/ferenczukhq/volhynia/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ferenczukhq/volhynia/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+
 **An open-source double-entry ledger, specified before it is built.**
 
 Volhynia is a product ledger for financial institutions and fintechs: the system of record for customer balances, fees and settlement positions. This repository holds its design specification: 22 primitives, grouped in four chapters, that state what the ledger guarantees by itself so that no application has to.
